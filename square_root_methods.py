@@ -79,7 +79,8 @@ def binary_search(n: float, tolerance: float = 1e-10, max_iterations: int = 1000
         mid = (low + high) / 2.0
         square = mid * mid
         
-        if abs(square - n) < tolerance:
+        # A small squared residual can hide a large root error near zero.
+        if square == n:
             return mid, iterations
         
         if square < n:
